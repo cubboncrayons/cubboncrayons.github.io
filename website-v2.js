@@ -1,0 +1,1 @@
+(()=>{const open=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);const parent=el?.closest('details.v2-legacy');if(parent){parent.open=true;el.scrollIntoView({block:'start'});}};window.addEventListener('hashchange',open);open();})();
