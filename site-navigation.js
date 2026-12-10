@@ -2,8 +2,8 @@
 const header=document.querySelector('.site-header'),nav=header?.querySelector('nav[aria-label="Main navigation"]');
 if(!header||!nav||header.classList.contains('activities-header'))return;
 const isKn=document.documentElement.lang==='kn',items=[
-{href:'/#stories',text:isKn?'ಕಥೆಗಳು':'Stories'},
-{href:'/kindness-passport.html',text:isKn?'ಕಾಳಜಿಯ ಪಾಸ್‌ಪೋರ್ಟ್':'Kindness Passport'},
+{href:'/',text:isKn?'ಮುಖಪುಟ':'Home'},
+{href:'/shop.html',text:isKn?'ಅಂಗಡಿ':'Shop'},
 {href:'/activities.html',text:isKn?'ಚಟುವಟಿಕೆಗಳು':'Activities'},
 {href:isKn?'/parent-corner-kannada.html':'/parent-corner.html',text:isKn?'ಲೇಖನಗಳು':'Articles'},
 {href:'/#our-story',text:isKn?'ನಮ್ಮ ಬಗ್ಗೆ':'Our story'}
@@ -22,7 +22,8 @@ const normalized=items.map(item=>{
  link.textContent=item.text;
  if(item.href.includes('parent-corner'))link.setAttribute('data-parent-corner','');
  // Preserve the page's existing active navigation state.
- if(!existing)link.removeAttribute('aria-current');
+ link.removeAttribute('aria-current');
+ if((item.href===location.pathname && !item.href.includes('#'))||(item.href==='/shop.html'&&location.pathname==='/kindness-passport.html'))link.setAttribute('aria-current','page');
  return link;
 });
 nav.replaceChildren(...normalized);
