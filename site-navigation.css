@@ -31,3 +31,5 @@
  body.home:not(.editorial) .hero .format{font-size:.75rem;line-height:1.5}
  body.home:not(.editorial) .hero .hero-controls{margin-top:4px}
 }
+
+.site-header .cc-account-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 15px;border:1px solid #254b3e;border-radius:12px;color:#254b3e;background:#fffdf8;text-decoration:none;font:700 14px system-ui,sans-serif;white-space:nowrap;order:3}.site-header .cc-account-link:hover{background:#eaf3e9}.site-header .cc-account-link:focus-visible{outline:3px solid #6d986e;outline-offset:3px}@media(max-width:760px){body:not(.activities-page) .site-header .cc-account-link{order:0;margin-left:auto;flex:0 0 auto;flex-direction:column;gap:0;padding:3px 7px;font-size:10px;border:0;background:transparent}body:not(.activities-page) .site-header .cc-menu-toggle{order:1;padding:8px}body:not(.activities-page) .site-header .cc-menu-toggle span:last-child{display:none}body:not(.activities-page) .site-header{gap:6px}}
