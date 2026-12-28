@@ -101,7 +101,7 @@ jobs:
                 }
                 if(path==='/activities.html'){
                   for(const name of ['parents','grandparents','games']){
-                    const img=page.locator('.family-collection img[src="assets/activity-'+name+'-premium.jpg"]');
+                    const img=page.locator('.family-collection img[src="assets/activity-'+name+'-canva.webp"]');
                     assert.equal(await img.count(),1);await img.evaluate(i=>i.decode());assert.ok(await img.evaluate(i=>i.naturalWidth>0),'missing artwork '+name);
                   }
                   assert.equal(await page.locator('a[href="https://payhip.com/b/I2Azi"]').count(),1);
