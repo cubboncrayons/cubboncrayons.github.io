@@ -569,19 +569,19 @@ dialog{border:1px solid var(--line);max-width:min(650px,calc(100% - 30px));max-h
 .home .card-bottom .card-buy{width:100%;min-height:48px}
 .home .purchase-note{margin:0;font-size:.8125rem;line-height:1.5}
 .home .sample-page a{cursor:zoom-in}
-.home .reading-room{width:min(1000px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:20px;border-radius:20px;overflow:auto}
-.home .reading-room::backdrop{background:#132c24c9;backdrop-filter:blur(4px)}
-.home .reading-header{display:flex;align-items:start;gap:16px;justify-content:space-between}
-.home .reading-header h2{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2;letter-spacing:-.02em}
-.home .reading-room button{font:600 .9375rem/1.3 var(--body);min-height:44px;padding:10px 14px;border:1px solid #b9c6b0;border-radius:10px;background:#fffdf6;color:#234d3c;cursor:pointer}
-.home .reading-room button:disabled{opacity:.4;cursor:default}
-.home #reading-caption{font-size:.875rem;margin:10px 0;color:var(--muted)}
-.home .reading-tools{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
-.home .reading-pane{overflow:auto;max-height:65dvh;background:#e9eddf;border:1px solid #d5ddcc;border-radius:8px;overscroll-behavior:contain}
-.home .reading-pane img{width:100%;height:auto;max-width:none;margin:auto}
-.home .reading-pane.zoomed img{width:200%;max-width:none}
-.home .reading-hint{font-size:.8125rem;color:#53664f;margin:10px 0 0}
-@media(min-width:1100px){.home .reading-pane:not(.zoomed) img{width:540px}}
+:is(.home, .shop-page) .reading-room{width:min(1000px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:20px;border-radius:20px;overflow:auto}
+:is(.home, .shop-page) .reading-room::backdrop{background:#132c24c9;backdrop-filter:blur(4px)}
+:is(.home, .shop-page) .reading-header{display:flex;align-items:start;gap:16px;justify-content:space-between}
+:is(.home, .shop-page) .reading-header h2{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2;letter-spacing:-.02em}
+:is(.home, .shop-page) .reading-room button{font:600 .9375rem/1.3 var(--body);min-height:44px;padding:10px 14px;border:1px solid #b9c6b0;border-radius:10px;background:#fffdf6;color:#234d3c;cursor:pointer}
+:is(.home, .shop-page) .reading-room button:disabled{opacity:.4;cursor:default}
+:is(.home, .shop-page) #reading-caption{font-size:.875rem;margin:10px 0;color:var(--muted)}
+:is(.home, .shop-page) .reading-tools{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+:is(.home, .shop-page) .reading-pane{overflow:auto;max-height:65dvh;background:#e9eddf;border:1px solid #d5ddcc;border-radius:8px;overscroll-behavior:contain}
+:is(.home, .shop-page) .reading-pane img{width:100%;height:auto;max-width:none;margin:auto}
+:is(.home, .shop-page) .reading-pane.zoomed img{width:200%;max-width:none}
+:is(.home, .shop-page) .reading-hint{font-size:.8125rem;color:#53664f;margin:10px 0 0}
+@media(min-width:1100px){:is(.home, .shop-page) .reading-pane:not(.zoomed) img{width:540px}}
 @media(max-width:780px){
  .home .parent-moment{font-size:1rem;margin-top:18px}.home .parent-moment br{display:none}
  .home .hero h1{font-size:clamp(2rem,8.2vw,3rem)}
@@ -595,13 +595,13 @@ dialog{border:1px solid var(--line);max-width:min(650px,calc(100% - 30px));max-h
  .home .card .kannada{font-size:.9375rem}
  .home .card-bottom{padding-top:12px;gap:8px}
  .home .card-preview{font-size:.875rem}
- .home .reading-room{padding:14px;border-radius:14px}
- .home .reading-header{gap:8px}
- .home .reading-tools{gap:6px}.home .reading-room button{padding:10px;font-size:.875rem}
- .home .reading-pane{max-height:62dvh}
+ :is(.home, .shop-page) .reading-room{padding:14px;border-radius:14px}
+ :is(.home, .shop-page) .reading-header{gap:8px}
+ :is(.home, .shop-page) .reading-tools{gap:6px}:is(.home, .shop-page) .reading-room button{padding:10px;font-size:.875rem}
+ :is(.home, .shop-page) .reading-pane{max-height:62dvh}
 }
 @media(max-width:360px){.home .card{grid-template-columns:84px minmax(0,1fr)}.home .card-body{padding:16px 12px}.home .card h3{font-size:1.125rem}}
-@media(prefers-reduced-motion:reduce){.home .reading-room::backdrop{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){:is(.home, .shop-page) .reading-room::backdrop{backdrop-filter:none}}
 
 @media(max-width:780px){
  .home .grid{grid-template-columns:1fr}

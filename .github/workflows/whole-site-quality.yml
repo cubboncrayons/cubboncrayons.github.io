@@ -104,6 +104,12 @@ jobs:
                   assert.equal(await page.locator('#sample-description').textContent(),await page.locator('#story-idli .description').textContent());
                   assert.equal(await page.locator('#sample-buy').getAttribute('href'),await page.locator('#story-idli .card-buy').getAttribute('href'));
                   await page.locator('[data-book="umbrella"]').click();
+                  await page.locator('.sample-page a').first().click();
+                  assert.ok(await page.locator('dialog[open]').isVisible());
+                  const fitWidth=await page.locator('#reading-page').evaluate(img=>img.getBoundingClientRect().width);
+                  await page.locator('[data-read-zoom]').click();
+                  assert.ok(await page.locator('#reading-page').evaluate(img=>img.getBoundingClientRect().width)>fitWidth);
+                  await page.keyboard.press('Escape');
                   assert.equal(await page.locator('.card-buy').count(),5);
                   await page.locator('#cc-skill').selectOption('sharing');
                   assert.equal(await page.locator('#stories .card:not([hidden])').count(),1);
