@@ -1,1 +1,40 @@
-*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#254b3e;font:16px/1.6 system-ui,sans-serif}header{display:flex;justify-content:space-between;padding:1rem 5%;background:white}a{color:#254b3e;font-weight:650}main{max-width:1000px;margin:3rem auto;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.intro img{width:100%;border-radius:24px}.intro h1{font: bold 2.5rem Georgia,serif}.panel{background:white;padding:2rem;border:1px solid #e5dfd2;border-radius:24px;box-shadow:0 12px 40px #254b3e12}h2 span{display:block;font-size:1rem}label{display:block;margin:1rem 0}input:not([type=checkbox]){display:block;width:100%;padding:.8rem;border:1px solid #8b9b91;border-radius:10px;font:inherit}button{display:block;width:100%;padding:.8rem;margin:.7rem 0;background:#254b3e;color:white;border:1px solid #254b3e;border-radius:12px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:white;color:#254b3e}button:disabled{opacity:.6}#dashboard a{display:block;margin:1rem 0}#status{overflow-wrap:anywhere}[hidden]{display:none!important}:focus-visible{outline:3px solid #b57b20;outline-offset:3px}@media(max-width:700px){main{grid-template-columns:1fr;margin:0 auto}.intro img{max-height:220px;object-fit:cover}.panel{padding:1.25rem}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #254b3e;
+  background: #faf8ef;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+a { color: #254b3e; font-weight: 650; text-underline-offset: .2em; }
+.account-topbar {
+  width: min(1190px, calc(100% - 36px)); margin: auto; padding: 14px 0;
+  display: flex; justify-content: space-between;
+}
+.account-topbar .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap; font: 700 clamp(1rem, 2vw, 1.4rem)/1.1 Georgia, serif; }
+.account-topbar .mark { display: inline-grid; place-items: center; position: relative; width: 32px; height: 32px; border-radius: 10px; padding-right: 4px; font: 700 24px/1 Georgia, serif; }
+.account-topbar .mark span { position: absolute; right: 5px; bottom: 4px; }
+main { width: min(1000px, calc(100% - 32px)); margin: clamp(12px, 4vw, 50px) auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "intro panel"; align-items: start; gap: clamp(22px, 5vw, 60px); }
+.intro { grid-area: intro; }
+.intro img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.brand-line, .panel h1 { font: 700 clamp(2rem, 4vw, 2.75rem)/1.12 Georgia, serif; letter-spacing: -.025em; }
+.intro p { margin: 14px 0 0; }
+.panel { grid-area: panel; min-width: 0; background: #fffdf8; padding: clamp(20px, 3.5vw, 36px); border: 1px solid #e0dfd1; border-radius: 22px; }
+.panel h1 { margin: 0; }
+.panel h1 span { display: block; margin-top: 6px; font: 600 1.06rem/1.5 system-ui, sans-serif; letter-spacing: normal; }
+.panel label { display: block; margin: 12px 0; }
+.panel .adult-confirm { display: flex; align-items: center; min-height: 44px; gap: 9px; margin: 6px 0; }
+.adult-confirm input { margin: 0; width: 18px; height: 18px; accent-color: #254b3e; }
+.panel input:not([type=checkbox]) { display: block; width: 100%; margin-top: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid #889c90; border-radius: 8px; background: white; font: inherit; }
+.panel button { display: block; width: 100%; min-height: 44px; margin: 8px 0; padding: 9px 12px; border: 1px solid #254b3e; border-radius: 10px; background: #254b3e; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+.panel button.secondary { color: #254b3e; background: transparent; }
+.panel .text-button { width: auto; padding-inline: 0; border: none; background: transparent; color: #254b3e; text-decoration: underline; text-underline-offset: .2em; }
+.panel button:disabled { opacity: .6; }
+.email-choice { margin: 20px 0 8px; font-weight: 650; }
+#dashboard a, .panel > a { display: flex; align-items: center; min-height: 44px; }
+#status { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #94691e; outline-offset: 3px; }
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; grid-template-areas: "panel" "intro"; }
+  .intro img { max-height: 220px; object-fit: cover; }
+}

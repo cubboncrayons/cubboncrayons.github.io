@@ -85,7 +85,10 @@ jobs:
                 if(path==='/'){
                   assert.equal(await page.locator('.card-buy').count(),5);
                   assert.equal(await page.locator('a[href^="https://payhip.com/b/"].card-buy').count(),5);
-                  assert.ok(await page.getByRole('link',{name:'Explore free activities'}).count()>=1);
+                  const heroLinks=page.locator('.hero-actions a');
+                  assert.deepEqual(await heroLinks.allTextContents(),['Browse ₹49 stories','Try a free activity']);
+                  assert.equal(await heroLinks.first().getAttribute('href'),'/shop.html#stories');
+                  assert.equal(await heroLinks.last().getAttribute('href'),'/activities.html');
                   assert.ok(await page.locator('#headline').isVisible(),'Homepage headline hidden');
                   await page.locator('[data-heart="2"]').click();
                   assert.equal(await page.locator('[data-heart="2"]').getAttribute('aria-pressed'),'true');
@@ -95,6 +98,12 @@ jobs:
                   assert.equal(await page.locator('[data-book="umbrella"]').getAttribute('aria-pressed'),'true');
                 }
                 if(path==='/shop.html'){
+                  assert.equal(await page.locator('h1').textContent(),'Appi and the Little Blue Umbrella');
+                  await page.locator('[data-book="idli"]').click();
+                  assert.equal(await page.locator('h1').textContent(),await page.locator('#story-idli h3').textContent());
+                  assert.equal(await page.locator('#sample-description').textContent(),await page.locator('#story-idli .description').textContent());
+                  assert.equal(await page.locator('#sample-buy').getAttribute('href'),await page.locator('#story-idli .card-buy').getAttribute('href'));
+                  await page.locator('[data-book="umbrella"]').click();
                   assert.equal(await page.locator('.card-buy').count(),5);
                   await page.locator('#cc-skill').selectOption('sharing');
                   assert.equal(await page.locator('#stories .card:not([hidden])').count(),1);
@@ -111,6 +120,13 @@ jobs:
                   assert.equal(await page.locator('#cc-cover-name').textContent(),'Anu');
                 }
                 if(path==='/activities.html'){
+                  if(width<=390){
+                    const categories=await page.locator('.family-collection').evaluateAll(cards=>cards.map(card=>{
+                      const {left,right,top,bottom}=card.getBoundingClientRect();return {left,right,top,bottom};
+                    }));
+                    assert.equal(categories.length,3);
+                    assert.ok(categories.every(box=>box.left>=0 && box.right<=width && box.top>=0 && box.bottom<=844),'All three categories should fit on the first phone screen');
+                  }
                   for(const name of ['parents','grandparents','games']){
                     const img=page.locator('.family-collection img[src="assets/activity-'+name+'-canva.webp"]');
                     assert.equal(await img.count(),1);await img.evaluate(i=>i.decode());assert.ok(await img.evaluate(i=>i.naturalWidth>0),'missing artwork '+name);
@@ -123,8 +139,10 @@ jobs:
                 if(path==='/ajji-madila-haadugalu.html'){assert.equal(await page.locator('#ninnata-hattu-makkalu a[href*="ichlinks.com"]').count(),0); await page.locator('#heritage-player.enhanced').waitFor({state:'visible'}); assert.equal(await page.locator('#heritage-audio').getAttribute('src'),'/assets/audio/dharwad-lullaby-cleaned.mp3'); await page.waitForFunction(()=>{const a=document.getElementById('heritage-audio');return a.readyState>=1&&Number.isFinite(a.duration)&&a.duration>0}); await page.locator('#heritage-play').click(); await page.waitForFunction(()=>!document.getElementById('heritage-audio').paused); await page.locator('#heritage-pause').click(); await page.waitForFunction(()=>document.getElementById('heritage-audio').paused); await page.locator('#heritage-replay').click(); await page.waitForFunction(()=>!document.getElementById('heritage-audio').paused); await page.locator('#heritage-speed').click(); await page.waitForFunction(()=>document.getElementById('heritage-audio').playbackRate===0.85); await page.locator('#heritage-speed').click(); await page.waitForFunction(()=>document.getElementById('heritage-audio').playbackRate===1);}
                 if(path==='/purochi.html'){assert.equal(await page.locator('#season-audio').count(),1);assert.equal(await page.locator('.season-card').count(),6)}
                 assert.deepEqual(errors,[],path+' JS errors');
-                if(width===390&&['/','/activities.html','/parent-corner.html','/purochi.html'].includes(path)) {
+                if(width===390&&['/','/shop.html','/activities.html','/parent-corner.html','/purochi.html'].includes(path)) {
                   const filename=path==='/'?'home':path.split('/')[1].replace('.html','');
+                  await page.goto(origin+path,{waitUntil:'load'});
+                  await page.locator('header').waitFor();
                   const shot=await page.screenshot({type:'jpeg',quality:55,fullPage:false});
                   console.log('CC_AUDIT_'+filename.toUpperCase()+'_START'+shot.toString('base64')+'CC_AUDIT_'+filename.toUpperCase()+'_END');
                 }

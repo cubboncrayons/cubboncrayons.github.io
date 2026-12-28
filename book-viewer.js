@@ -29,6 +29,10 @@ const previewPages = {"umbrella":[{"src":"assets/previews/umbrella-01.webp","lab
   const key=button.dataset.book,card=document.querySelector('[data-product="'+key+'"]'),title=card.querySelector('h3').textContent;
   for(const b of chooser.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
   document.querySelector('#sample-title').textContent=title;
+  for (const [target, source] of [['#sample-description', '.description'], ['#sample-kannada', '.kannada']]) {
+    const caption = area.querySelector(target);
+    if (caption) caption.textContent = card.querySelector(source).textContent;
+  }
   document.querySelector('#sample-format').textContent=card.querySelector('.card-bottom>span').textContent;
   document.querySelector('#sample-buy').href=card.querySelector('.card-buy').href;
   document.querySelector('#sample-buy').setAttribute('aria-label','Buy '+title+' for 49 rupees');

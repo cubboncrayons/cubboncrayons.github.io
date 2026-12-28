@@ -15,15 +15,24 @@ const canonical=(href)=>{
  try{const u=new URL(href,location.origin+location.pathname);return u.pathname+u.hash}
  catch{return href}
 };
+// Cloudflare serves clean URLs and GitHub Pages also accepts the .html form.
+const pagePath = path => path.replace(/\/+$/, '').replace(/\.html$/, '').replace(/^\/index$/, '') || '/';
+const currentPath = pagePath(location.pathname);
+const section = currentPath.startsWith('/parent-corner/') ? (isKn ? '/parent-corner-kannada' : '/parent-corner')
+ : ['/purochi', '/tithigalu', '/ajji-madila-haadugalu'].includes(currentPath) ? '/activities'
+ : currentPath === '/kindness-passport' ? '/shop' : '';
 const normalized=items.map(item=>{
  const existing=oldLinks.find(link=>canonical(link.getAttribute('href'))===canonical(item.href));
  const link=existing||document.createElement('a');
  link.href=item.href;
  link.textContent=item.text;
  if(item.href.includes('parent-corner'))link.setAttribute('data-parent-corner','');
- // Preserve the page's existing active navigation state.
  link.removeAttribute('aria-current');
- if((item.href===location.pathname && !item.href.includes('#'))||(item.href==='/shop.html'&&location.pathname==='/kindness-passport.html'))link.setAttribute('aria-current','page');
+ if (!item.href.includes('#')) {
+   const path = pagePath(item.href);
+   if (path === currentPath) link.setAttribute('aria-current', 'page');
+   else if (path === section) link.setAttribute('aria-current', 'location');
+ }
  return link;
 });
 nav.replaceChildren(...normalized);

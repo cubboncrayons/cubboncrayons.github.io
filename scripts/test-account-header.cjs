@@ -48,6 +48,12 @@ async function checkWidth(browser, width) {
   const summary = slot.locator('summary');
   await page.goto(origin + '/account.html');
   await slot.getByRole('link', {name:'Sign in'}).waitFor();
+  await page.locator('#google').waitFor();
+  if (width < 400) {
+    const google = await page.locator('#google').boundingBox();
+    const artwork = await page.locator('.intro img').boundingBox();
+    assert.ok(google.y + google.height < 600 && google.y < artwork.y, 'Mobile sign-in precedes artwork');
+  }
   await page.locator('#adult').check();
   await page.locator('#google').click();
   await page.locator('#member').waitFor();
@@ -68,6 +74,13 @@ async function checkWidth(browser, width) {
     assert.equal(await slot.locator('details[open]').count(), 0);
     assert.ok(await summary.evaluate(el => el === document.activeElement));
   }
+  // Exercise the extensionless URL that Cloudflare serves in production.
+  await page.route(origin + '/shop', async route => {
+    await route.fulfill({ response: await context.request.get(origin + '/shop.html') });
+  });
+  await page.goto(origin + '/shop');
+  assert.equal(await page.locator('nav a[aria-current="page"]').getAttribute('href'), '/shop.html');
+  await page.goto(origin + '/account.html');
   await summary.click();
   await slot.getByRole('button', {name:'Sign out'}).click();
   await page.locator('#guest').waitFor();
