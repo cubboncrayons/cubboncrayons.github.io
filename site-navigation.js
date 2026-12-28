@@ -35,4 +35,31 @@ function close(){nav.classList.remove('cc-open');btn.setAttribute('aria-expanded
 btn.addEventListener('click',()=>{const open=!nav.classList.contains('cc-open');nav.classList.toggle('cc-open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?(isKn?'ಮೆನು ಮುಚ್ಚಿರಿ':'Close navigation menu'):(isKn?'ಮೆನು ತೆರೆಯಿರಿ':'Open navigation menu'))});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
 document.addEventListener('click',e=>{if(!header.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+let panel;
+const closeAccount=()=>{if(panel){panel.hidden=true;account.setAttribute('aria-expanded','false')}};
+(async()=>{try{
+ const [{initializeApp,getApps,getApp},{getAuth,onAuthStateChanged,signOut}]=await Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')]);
+ const auth=getAuth(getApps().length?getApp():initializeApp({apiKey:"AIzaSyBfwAiNBhNmssrQXTUrHxbFgkGkuUq6ajM",authDomain:"cubbon-crayons.firebaseapp.com",projectId:"cubbon-crayons",storageBucket:"cubbon-crayons.firebasestorage.app",messagingSenderId:"50289945803",appId:"1:50289945803:web:39be72e777f0eda6b2ff4e"}));
+ const original=account.innerHTML;
+ onAuthStateChanged(auth,user=>{
+  closeAccount();if(panel){panel.remove();panel=null}
+  account.innerHTML=original;account.removeAttribute('aria-expanded');account.removeAttribute('aria-haspopup');account.onclick=null;
+  account.setAttribute('aria-label',isKn?'ಪೋಷಕರ ಖಾತೆ':'Parent account: sign in or join');
+  if(!user)return;
+  const name=(user.displayName||'Parent').trim().split(/\s+/)[0]||'Parent';
+  const avatar=document.createElement('span');avatar.className='cc-avatar';avatar.textContent=Array.from(name)[0].toUpperCase();
+  const label=document.createElement('span');label.className='cc-account-name';label.textContent=name;
+  account.replaceChildren(avatar,label);account.setAttribute('aria-label','Parent account: '+name);account.setAttribute('aria-expanded','false');account.setAttribute('aria-haspopup','true');
+  panel=document.createElement('div');panel.className='cc-account-panel';panel.hidden=true;
+  const greeting=document.createElement('strong');greeting.textContent='Namaskara, '+name+'!';panel.append(greeting);
+  for(const [href,title] of [['/account.html','My account'],['/activities.html','Family activities'],['/kindness-passport.html','Kindness Passport'],['/shop.html','Stories and worksheets']]){const link=document.createElement('a');link.href=href;link.textContent=title;panel.append(link)}
+  const logout=document.createElement('button');logout.type='button';logout.textContent='Sign out / ನಿರ್ಗಮಿಸಿ';logout.onclick=async()=>{logout.disabled=true;try{await signOut(auth)}catch{logout.textContent='Try signing out again';logout.disabled=false}};panel.append(logout);header.append(panel);
+  account.onclick=e=>{e.preventDefault();const open=panel.hidden;close();panel.hidden=!open;account.setAttribute('aria-expanded',String(open))};
+ });
+ document.addEventListener('click',e=>{if(!account.contains(e.target)&&!panel?.contains(e.target))closeAccount()});
+ btn.addEventListener('click',closeAccount);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel&&!panel.hidden){closeAccount();account.focus()}});
+}catch{/* Keep ordinary account link available if authentication cannot load. */}})();
+
 })();
