@@ -645,3 +645,6 @@ dialog{border:1px solid var(--line);max-width:min(650px,calc(100% - 30px));max-h
  .home .card .tag,.home .card h3,.home .card .kannada{margin-left:8px}
 }
 @media(max-width:360px){.home .card{grid-template-columns:108px minmax(0,1fr)}}
+
+@font-face{font-family:CCKannada;src:url('/assets/noto-sans-kannada.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+.home [lang=kn], .shop-page [lang=kn] { font-family: CCKannada, system-ui, sans-serif; }
