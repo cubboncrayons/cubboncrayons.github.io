@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/11.10.0/; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#fffaf0">
   <meta name="description" content="Kannada–English printable stories, tracing activities and gentle parent prompts. Explore everyday kindness with Cubbon Crayons. A4 PDF stories at ₹49 each.">
   <meta property="og:title" content="Cubbon Crayons · Little hearts. Big kindness.">
@@ -23,15 +23,15 @@
   <script src="motion.js?v=20261121-polished-motion" defer></script>
   <script src="assets/audio/home-welcome.js?v=20261121-sound" defer></script>
   <script src="parent-corner.js?v=20261121-warm" defer></script>
-<link rel="stylesheet" href="site-navigation.css?v=20261228-account"><script src="site-navigation.js?v=20261228-account" defer></script><link rel="stylesheet" href="/commerce-upgrades.css?v=20261124-2"><link rel="stylesheet" href="/website-v2.css?v=20261210-visual"><script src="/website-v2.js" defer></script><link rel="stylesheet" href="/experience.css"><script src="/experience.js" defer></script></head>
+<link rel="stylesheet" href="/site-navigation.css?v=20261228-profile2"><script src="/site-navigation.js?v=20261228-profile2" defer></script><link rel="stylesheet" href="/commerce-upgrades.css?v=20261124-2"><link rel="stylesheet" href="/website-v2.css?v=20261210-visual"><script src="/website-v2.js" defer></script><link rel="stylesheet" href="/experience.css"><script src="/experience.js" defer></script><script type="module" src="/account-header.js?v=20261228-profile2"></script></head>
 <body class="home">
   <audio id="site-welcome" preload="none" playsinline aria-label="Cubbon Crayons welcome in Kannada, then English"></audio>
   <p class="sr-only">A short welcome plays in Kannada, then English, once per visit session. Press Escape to stop the welcome.</p>
   <a class="skip-link" href="#main">Skip to stories and activities</a>
   <header class="site-header wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">c<span>.</span></span> Cubbon Crayons</a>
-    <a class="cc-account-link" href="/account.html" aria-label="Parent account: sign in or join"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Sign in</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/activities.html">Activities</a><a href="/parent-corner.html" data-parent-corner>Articles</a><a href="#our-story">Our story</a></nav>
-  </header>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/activities.html">Activities</a><a href="/parent-corner.html" data-parent-corner>Articles</a><a href="#our-story">Our story</a></nav>
+  <div class="cc-account-slot" data-parent-account><a class="cc-account-link" href="/account.html">Sign in</a></div></header>
   <main id="main" class="wrap cc-v2">
     <section class="hero" id="top" aria-labelledby="headline">
       <div class="hero-copy">

@@ -19,6 +19,10 @@ on:
       - 'activities.css'
       - 'site-navigation.css'
       - 'site-navigation.js'
+      - 'account*.js'
+      - 'account.html'
+      - 'account.css'
+      - 'scripts/test-account-header.cjs'
       - 'motion.js'
       - 'book-viewer.js'
       - '.github/workflows/whole-site-quality.yml'
@@ -34,6 +38,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Browser dependencies
         run: npm install --no-save --no-package-lock playwright@1.58.2
+      - name: Test the signed-in header on mobile and desktop
+        shell: bash
+        run: |
+          python3 -m http.server 8174 --bind 127.0.0.1 >/tmp/cc-account-web.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node scripts/test-account-header.cjs
       - name: Test core pages, mobile menu, previews, artwork and payment links
         shell: bash
         run: |
