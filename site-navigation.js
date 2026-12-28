@@ -6,7 +6,8 @@ const isKn=document.documentElement.lang==='kn',items=[
 {href:'/shop.html',text:isKn?'ಅಂಗಡಿ':'Shop'},
 {href:'/activities.html',text:isKn?'ಚಟುವಟಿಕೆಗಳು':'Activities'},
 {href:isKn?'/parent-corner-kannada.html':'/parent-corner.html',text:isKn?'ಲೇಖನಗಳು':'Articles'},
-{href:'/#our-story',text:isKn?'ನಮ್ಮ ಬಗ್ಗೆ':'Our story'}
+{href:'/#our-story',text:isKn?'ನಮ್ಮ ಬಗ್ಗೆ':'Our story'},
+{href:'/account.html',text:isKn?'ನನ್ನ ಖಾತೆ':'My account'}
 ];
 // Replace the menu, rather than appending to pre-existing homepage or editorial links.
 // Existing homepage anchors (#stories) and canonical /#stories are the same destination.
